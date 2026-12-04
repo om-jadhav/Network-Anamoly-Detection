@@ -34,6 +34,7 @@ import {
   BarChart,
   Bar,
 } from 'recharts'
+import AttackAnalyticsPage from './pages/AttackAnalyticsPage'
 
 const navigation = [
   { name: 'Overview', icon: LayoutDashboard },
@@ -700,7 +701,9 @@ const pageContent = activePage === 'Overview'
   ? <OverviewPage />
   : activePage === 'Model Performance'
     ? <ModelPerformancePage />
-    : <PlaceholderPage page={activePage} />
+    : activePage === 'Attack Analytics'
+      ? <AttackAnalyticsPage />
+      : <PlaceholderPage page={activePage} />
 
   return (
     <div className="min-h-screen bg-[#0b1118] text-slate-200">

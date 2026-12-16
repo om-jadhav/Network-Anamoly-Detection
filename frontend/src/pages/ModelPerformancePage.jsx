@@ -5,7 +5,7 @@ import {
   ShieldAlert,
   RefreshCw
 } from 'lucide-react'
-
+import MetricCard from '../components/MetricCard'
 import { useEffect, useState } from 'react'
 
 function ModelPerformancePage() {
@@ -164,24 +164,39 @@ function ModelPerformancePage() {
 
       {/* Metric cards */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        {metrics.map((metric) => (
-          <div
-            key={metric.label}
-            className="rounded-2xl border border-white/[0.07] bg-[#101720] p-5"
-          >
-            <p className="text-sm text-slate-400">
-              {metric.label}
-            </p>
 
-            <p className={`mt-4 text-3xl font-semibold tracking-tight ${metric.color}`}>
-              {metric.value.toFixed(2)}%
-            </p>
+        <MetricCard
+          title="Test Accuracy"
+          value={`${modelMetrics.accuracy.toFixed(2)}%`}
+          subtitle="Overall prediction accuracy"
+          valueClassName="text-emerald-400"
+          className="rounded-2xl border border-white/[0.07] bg-[#101720] p-5"
+        />
 
-            <p className="mt-3 text-xs leading-5 text-slate-500">
-              {metric.description}
-            </p>
-          </div>
-        ))}
+        <MetricCard
+          title="Attack Precision"
+          value={`${modelMetrics.precision.toFixed(2)}%`}
+          subtitle="Correct attack predictions"
+          valueClassName="text-cyan-400"
+          className="rounded-2xl border border-white/[0.07] bg-[#101720] p-5"
+        />
+
+        <MetricCard
+          title="Attack Recall"
+          value={`${modelMetrics.recall.toFixed(2)}%`}
+          subtitle="Attacks successfully detected"
+          valueClassName="text-purple-400"
+          className="rounded-2xl border border-white/[0.07] bg-[#101720] p-5"
+        />
+
+        <MetricCard
+          title="Attack F1-score"
+          value={`${modelMetrics.f1_score.toFixed(2)}%`}
+          subtitle="Balance between precision and recall"
+          valueClassName="text-amber-400"
+          className="rounded-2xl border border-white/[0.07] bg-[#101720] p-5"
+        />
+
       </div>
 
       {/* Confusion matrix */}
@@ -283,13 +298,12 @@ function ModelPerformancePage() {
                   </p>
                 </div>
 
-                <span className={`shrink-0 text-sm font-semibold ${
-                  attack.recall < 60
+                <span className={`shrink-0 text-sm font-semibold ${attack.recall < 60
                     ? 'text-rose-400'
                     : attack.recall < 90
                       ? 'text-amber-400'
                       : 'text-emerald-400'
-                }`}>
+                  }`}>
                   {attack.recall.toFixed(2)}%
                 </span>
               </div>
@@ -303,13 +317,12 @@ function ModelPerformancePage() {
                 aria-valuenow={attack.recall}
               >
                 <div
-                  className={`h-full rounded-full transition-all ${
-                    attack.recall < 60
+                  className={`h-full rounded-full transition-all ${attack.recall < 60
                       ? 'bg-rose-400'
                       : attack.recall < 90
                         ? 'bg-amber-400'
                         : 'bg-emerald-400'
-                  }`}
+                    }`}
                   style={{ width: `${Math.min(100, Math.max(0, attack.recall))}%` }}
                 />
               </div>

@@ -1,5 +1,6 @@
 import { Activity } from 'lucide-react'
 import { useEffect, useState } from 'react'
+import MetricCard from '../components/MetricCard'
 import {
     BarChart,
     Bar,

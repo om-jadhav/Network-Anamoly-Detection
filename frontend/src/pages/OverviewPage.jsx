@@ -21,42 +21,14 @@ import {
   YAxis,
   CartesianGrid,
 } from 'recharts'
-
+import MetricCard from '../components/MetricCard'
+import SectionHeading from '../components/SectionHeading'
 const API_BASE = 'http://127.0.0.1:8000'
 
 const COLORS = {
   normal: '#22d3a6',
   attack: '#f87171',
 }
-
-function MetricCard({ title, value, subtitle, icon: Icon, accent }) {
-  return (
-    <div className="rounded-xl border border-white/10 bg-[#111827] p-5">
-      <div className="flex items-center justify-between">
-        <p className="text-sm text-gray-400">{title}</p>
-        <div className={`rounded-lg p-2 ${accent}`}>
-          <Icon size={19} />
-        </div>
-      </div>
-
-      <h2 className="mt-4 text-2xl font-semibold text-white">
-        {value}
-      </h2>
-
-      <p className="mt-1 text-xs text-gray-500">{subtitle}</p>
-    </div>
-  )
-}
-
-function SectionHeading({ title, description }) {
-  return (
-    <div className="mb-4">
-      <h2 className="text-lg font-semibold text-white">{title}</h2>
-      <p className="mt-1 text-sm text-gray-400">{description}</p>
-    </div>
-  )
-}
-
 function formatNumber(value) {
   return Number(value || 0).toLocaleString('en-IN')
 }
@@ -174,6 +146,7 @@ export default function OverviewPage() {
       </div>
 
       {/* Dataset Statistics */}
+
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
 
         <MetricCard
@@ -209,6 +182,7 @@ export default function OverviewPage() {
         />
 
       </div>
+
 
       {/* Traffic Distribution and Model Performance */}
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">

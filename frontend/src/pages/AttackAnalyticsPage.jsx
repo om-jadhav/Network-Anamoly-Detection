@@ -1,6 +1,7 @@
 import { Activity } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import MetricCard from '../components/MetricCard'
+import AttackDetailsTable from '../components/AttackDetailsTable'
 import {
     BarChart,
     Bar,
@@ -240,47 +241,22 @@ function AttackAnalyticsPage() {
 
             {/* Attack Category Details */}
             <div className="bg-[#111a24] border border-slate-800 rounded-xl p-6 space-y-5">
+
                 <div>
                     <h2 className="text-lg font-semibold text-white">
                         Attack Category Details
                     </h2>
+
                     <p className="text-sm text-slate-400 mt-1">
                         Detailed breakdown of malicious network traffic.
                     </p>
                 </div>
 
-                <div className="overflow-x-auto">
-                    <table className="w-full text-sm text-left">
-                        <thead>
-                            <tr className="border-b border-slate-700 text-slate-400">
-                                <th className="py-3 px-4 font-medium">Attack Category</th>
-                                <th className="py-3 px-4 font-medium text-right">Flow Count</th>
-                                <th className="py-3 px-4 font-medium text-right">Percentage</th>
-                            </tr>
-                        </thead>
+                <AttackDetailsTable
+                    attacks={attackTypes}
+                    variant="analytics"
+                />
 
-                        <tbody>
-                            {attackTypes.map((attack) => (
-                                <tr
-                                    key={attack.name}
-                                    className="border-b border-slate-800 hover:bg-slate-800/40 transition-colors"
-                                >
-                                    <td className="py-3 px-4 text-slate-200">
-                                        {attack.name}
-                                    </td>
-
-                                    <td className="py-3 px-4 text-right text-slate-300">
-                                        {attack.count.toLocaleString('en-IN')}
-                                    </td>
-
-                                    <td className="py-3 px-4 text-right text-cyan-400">
-                                        {attack.percentage.toFixed(2)}%
-                                    </td>
-                                </tr>
-                            ))}
-                        </tbody>
-                    </table>
-                </div>
             </div>
 
 

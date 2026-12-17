@@ -23,6 +23,7 @@ import {
 } from 'recharts'
 import MetricCard from '../components/MetricCard'
 import SectionHeading from '../components/SectionHeading'
+import AttackDetailsTable from '../components/AttackDetailsTable'
 const API_BASE = 'http://127.0.0.1:8000'
 
 const COLORS = {
@@ -345,32 +346,7 @@ export default function OverviewPage() {
           description={`${attackTypes.length} attack categories found in the dataset.`}
         />
 
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-sm">
-            <thead>
-              <tr className="border-b border-white/10 text-gray-400">
-                <th className="py-3 pr-4">Attack Category</th>
-                <th className="py-3 pr-4">Flow Count</th>
-                <th className="py-3 pr-4">Percentage</th>
-              </tr>
-            </thead>
-
-            <tbody>
-              {attackTypes.map((attack) => (
-                <tr
-                  key={attack.name}
-                  className="border-b border-white/5 text-gray-300"
-                >
-                  <td className="py-3 pr-4">{attack.name}</td>
-                  <td className="py-3 pr-4">
-                    {formatNumber(attack.count)}
-                  </td>
-                  <td className="py-3 pr-4">{attack.percentage}%</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <AttackDetailsTable attacks={attackTypes} />
       </div>
 
     </div>

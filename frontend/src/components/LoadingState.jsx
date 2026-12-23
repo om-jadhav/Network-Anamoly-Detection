@@ -1,5 +1,6 @@
 
 import { RefreshCw } from 'lucide-react'
+import PropTypes from 'prop-types'
 
 export default function LoadingState({
   message = 'Loading...',
@@ -26,4 +27,9 @@ export default function LoadingState({
       </p>
     </div>
   )
+}
+LoadingState.propTypes = {
+  message: PropTypes.string,
+  colorClass: PropTypes.string,
+  variant: PropTypes.oneOf(['centered', 'simple']),
 }

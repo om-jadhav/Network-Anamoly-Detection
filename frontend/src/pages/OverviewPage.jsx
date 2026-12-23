@@ -4,8 +4,7 @@ import {
   Shield,
   Network,
   ShieldAlert,
-  BrainCircuit,
-  RefreshCw,
+  BrainCircuit
 } from 'lucide-react'
 import {
   getAnalytics,

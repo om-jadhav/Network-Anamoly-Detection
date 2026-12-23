@@ -1,4 +1,5 @@
 import { ShieldAlert, RefreshCw } from 'lucide-react'
+import PropTypes from 'prop-types'
 
 export default function ErrorState({
   title = 'Something went wrong',
@@ -37,4 +38,10 @@ export default function ErrorState({
       )}
     </div>
   )
+}
+ErrorState.propTypes = {
+  title: PropTypes.string,
+  message: PropTypes.string,
+  onRetry: PropTypes.func,
+  variant: PropTypes.oneOf(['centered', 'simple']),
 }

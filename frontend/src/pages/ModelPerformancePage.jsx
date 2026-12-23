@@ -2,8 +2,7 @@
 import {
   BrainCircuit,
   Clock3,
-  ShieldAlert,
-  RefreshCw
+  ShieldAlert
 } from 'lucide-react'
 import MetricCard from '../components/MetricCard'
 import { useEffect, useState } from 'react'
@@ -163,7 +162,7 @@ function ModelPerformancePage() {
           </h2>
 
           <p className="mt-1 text-xs leading-5 text-slate-500">
-            Actual labels compared with the model's predicted labels.
+            Actual labels compared with the model&apos;s predicted labels.
           </p>
         </div>
 

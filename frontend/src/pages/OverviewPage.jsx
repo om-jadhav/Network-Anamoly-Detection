@@ -1,14 +1,16 @@
 
 import { useEffect, useState } from 'react'
 import {
-  Activity,
   Shield,
   Network,
   ShieldAlert,
   BrainCircuit,
   RefreshCw,
 } from 'lucide-react'
-
+import {
+  getAnalytics,
+  getModelPerformance,
+} from '../services/api'
 import {
   ResponsiveContainer,
   PieChart,
@@ -24,7 +26,6 @@ import {
 import MetricCard from '../components/MetricCard'
 import SectionHeading from '../components/SectionHeading'
 import AttackDetailsTable from '../components/AttackDetailsTable'
-const API_BASE = 'http://127.0.0.1:8000'
 
 const COLORS = {
   normal: '#22d3a6',
@@ -41,31 +42,24 @@ export default function OverviewPage() {
   const [error, setError] = useState('')
 
   async function fetchDashboardData() {
-    try {
-      setLoading(true)
-      setError('')
+  try {
+    setLoading(true)
+    setError('')
 
-      const [analyticsResponse, performanceResponse] =
-        await Promise.all([
-          fetch(`${API_BASE}/api/analytics`),
-          fetch(`${API_BASE}/api/model-performance`),
-        ])
+    const [analyticsData, performanceData] = await Promise.all([
+      getAnalytics(),
+      getModelPerformance(),
+    ])
 
-      if (!analyticsResponse.ok || !performanceResponse.ok) {
-        throw new Error('Unable to fetch dashboard data from the API.')
-      }
+    setAnalytics(analyticsData)
+    setPerformance(performanceData)
 
-      const analyticsData = await analyticsResponse.json()
-      const performanceData = await performanceResponse.json()
-
-      setAnalytics(analyticsData)
-      setPerformance(performanceData)
-    } catch (err) {
-      setError(err.message || 'Something went wrong.')
-    } finally {
-      setLoading(false)
-    }
+  } catch (err) {
+    setError(err.message || 'Something went wrong.')
+  } finally {
+    setLoading(false)
   }
+}
 
   useEffect(() => {
     fetchDashboardData()

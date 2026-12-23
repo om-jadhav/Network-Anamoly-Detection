@@ -7,6 +7,7 @@ import {
 } from 'lucide-react'
 import MetricCard from '../components/MetricCard'
 import { useEffect, useState } from 'react'
+import { getModelPerformance } from '../services/api'
 
 function ModelPerformancePage() {
   const [performance, setPerformance] = useState(null)
@@ -18,15 +19,7 @@ function ModelPerformancePage() {
       setLoading(true)
       setError(null)
 
-      const response = await fetch(
-        'http://127.0.0.1:8000/api/model-performance'
-      )
-
-      if (!response.ok) {
-        throw new Error(`Failed to fetch model performance (${response.status})`)
-      }
-
-      const data = await response.json()
+      const data = await getModelPerformance()
       setPerformance(data)
 
     } catch (err) {
@@ -79,35 +72,12 @@ function ModelPerformancePage() {
 
   if (!performance) return null
 
-  const { model, metrics: modelMetrics, confusion_matrix, attack_performance } = performance
-
-  // Dynamic metric cards
-  const metrics = [
-    {
-      label: 'Test Accuracy',
-      value: modelMetrics.accuracy,
-      description: 'Overall prediction accuracy',
-      color: 'text-emerald-400',
-    },
-    {
-      label: 'Attack Precision',
-      value: modelMetrics.precision,
-      description: 'Predicted attacks that were attacks',
-      color: 'text-sky-400',
-    },
-    {
-      label: 'Attack Recall',
-      value: modelMetrics.recall,
-      description: 'Attacks correctly detected',
-      color: 'text-violet-400',
-    },
-    {
-      label: 'Attack F1-score',
-      value: modelMetrics.f1_score,
-      description: 'Balance of precision and recall',
-      color: 'text-amber-400',
-    },
-  ]
+  const {
+  model,
+  metrics: modelMetrics,
+  confusion_matrix,
+  attack_performance,
+} = performance
 
   // Dynamic confusion matrix
   const confusionMatrix = [

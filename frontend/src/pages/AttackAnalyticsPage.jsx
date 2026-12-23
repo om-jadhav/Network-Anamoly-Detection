@@ -1,6 +1,5 @@
 import { Activity } from 'lucide-react'
 import { useEffect, useState } from 'react'
-import MetricCard from '../components/MetricCard'
 import AttackDetailsTable from '../components/AttackDetailsTable'
 import {
     BarChart,
@@ -11,6 +10,7 @@ import {
     Tooltip,
     ResponsiveContainer
 } from 'recharts'
+import { getAnalytics } from '../services/api'
 
 function AttackAnalyticsPage() {
     const [analytics, setAnalytics] = useState(null)
@@ -20,13 +20,7 @@ function AttackAnalyticsPage() {
     useEffect(() => {
         const fetchAnalytics = async () => {
             try {
-                const response = await fetch('http://127.0.0.1:8000/api/analytics')
-
-                if (!response.ok) {
-                    throw new Error('Failed to fetch analytics')
-                }
-
-                const data = await response.json()
+                const data = await getAnalytics()
                 setAnalytics(data)
             } catch (err) {
                 setError(err.message)
@@ -222,8 +216,8 @@ function AttackAnalyticsPage() {
                                     borderRadius: '8px',
                                     color: '#fff'
                                 }}
-                                formatter={(value, name, props) => [
-                                    `${value.toLocaleString('en-IN')} flows (${props.payload.percentage}%)`,
+                                formatter={(value, name, item) => [
+                                    `${value.toLocaleString('en-IN')} flows (${item.payload.percentage}%)`,
                                     'Count'
                                 ]}
                             />

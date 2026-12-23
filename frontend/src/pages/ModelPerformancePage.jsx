@@ -8,6 +8,8 @@ import {
 import MetricCard from '../components/MetricCard'
 import { useEffect, useState } from 'react'
 import { getModelPerformance } from '../services/api'
+import LoadingState from '../components/LoadingState'
+import ErrorState from '../components/ErrorState'
 
 function ModelPerformancePage() {
   const [performance, setPerformance] = useState(null)
@@ -36,48 +38,32 @@ function ModelPerformancePage() {
   // Loading state
   if (loading) {
     return (
-      <div className="flex min-h-[400px] flex-col items-center justify-center gap-4">
-        <RefreshCw size={28} className="animate-spin text-emerald-400" />
-        <p className="text-sm text-slate-400">
-          Loading model performance...
-        </p>
-      </div>
+      <LoadingState
+        message="Loading model performance..."
+        colorClass="text-emerald-400"
+      />
     )
   }
 
   // Error state
   if (error) {
     return (
-      <div className="flex min-h-[400px] flex-col items-center justify-center gap-4 text-center">
-        <ShieldAlert size={32} className="text-rose-400" />
-
-        <h2 className="text-lg font-semibold text-white">
-          Unable to load model performance
-        </h2>
-
-        <p className="max-w-md text-sm text-slate-400">
-          {error}
-        </p>
-
-        <button
-          onClick={fetchPerformance}
-          className="flex items-center gap-2 rounded-lg border border-white/10 bg-white/[0.05] px-4 py-2 text-sm text-white transition hover:bg-white/10"
-        >
-          <RefreshCw size={15} />
-          Retry
-        </button>
-      </div>
+      <ErrorState
+        title="Unable to load model performance"
+        message={error}
+        onRetry={() => window.location.reload()}
+      />
     )
   }
 
   if (!performance) return null
 
   const {
-  model,
-  metrics: modelMetrics,
-  confusion_matrix,
-  attack_performance,
-} = performance
+    model,
+    metrics: modelMetrics,
+    confusion_matrix,
+    attack_performance,
+  } = performance
 
   // Dynamic confusion matrix
   const confusionMatrix = [
@@ -269,10 +255,10 @@ function ModelPerformancePage() {
                 </div>
 
                 <span className={`shrink-0 text-sm font-semibold ${attack.recall < 60
-                    ? 'text-rose-400'
-                    : attack.recall < 90
-                      ? 'text-amber-400'
-                      : 'text-emerald-400'
+                  ? 'text-rose-400'
+                  : attack.recall < 90
+                    ? 'text-amber-400'
+                    : 'text-emerald-400'
                   }`}>
                   {attack.recall.toFixed(2)}%
                 </span>
@@ -288,10 +274,10 @@ function ModelPerformancePage() {
               >
                 <div
                   className={`h-full rounded-full transition-all ${attack.recall < 60
-                      ? 'bg-rose-400'
-                      : attack.recall < 90
-                        ? 'bg-amber-400'
-                        : 'bg-emerald-400'
+                    ? 'bg-rose-400'
+                    : attack.recall < 90
+                      ? 'bg-amber-400'
+                      : 'bg-emerald-400'
                     }`}
                   style={{ width: `${Math.min(100, Math.max(0, attack.recall))}%` }}
                 />

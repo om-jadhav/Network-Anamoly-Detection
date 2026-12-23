@@ -26,6 +26,8 @@ import {
 import MetricCard from '../components/MetricCard'
 import SectionHeading from '../components/SectionHeading'
 import AttackDetailsTable from '../components/AttackDetailsTable'
+import LoadingState from '../components/LoadingState'
+import ErrorState from '../components/ErrorState'
 
 const COLORS = {
   normal: '#22d3a6',
@@ -66,34 +68,22 @@ export default function OverviewPage() {
   }, [])
 
   if (loading) {
-    return (
-      <div className="flex min-h-[400px] items-center justify-center">
-        <div className="text-center">
-          <RefreshCw className="mx-auto animate-spin text-cyan-400" size={28} />
-          <p className="mt-3 text-sm text-gray-400">
-            Loading dashboard data...
-          </p>
-        </div>
-      </div>
-    )
-  }
+  return (
+    <LoadingState
+      message="Loading dashboard data..."
+      colorClass="text-cyan-400"
+    />
+  )
+}
 
   if (error) {
-    return (
-      <div className="rounded-xl border border-red-500/20 bg-red-500/5 p-8 text-center">
-        <ShieldAlert className="mx-auto text-red-400" size={32} />
-        <p className="mt-3 text-white">Dashboard data unavailable</p>
-        <p className="mt-2 text-sm text-gray-400">{error}</p>
-
-        <button
-          onClick={fetchDashboardData}
-          className="mt-5 inline-flex items-center gap-2 rounded-lg bg-cyan-500 px-4 py-2 text-sm font-medium text-black"
-        >
-          <RefreshCw size={15} />
-          Retry
-        </button>
-      </div>
-    )
+  return (
+    <ErrorState
+      title="Dashboard data unavailable"
+      message={error}
+      onRetry={() => window.location.reload()}
+    />
+  )
   }
 
   const totalFlows = analytics.total_flows

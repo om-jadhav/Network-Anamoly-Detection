@@ -11,6 +11,8 @@ import {
     ResponsiveContainer
 } from 'recharts'
 import { getAnalytics } from '../services/api'
+import LoadingState from '../components/LoadingState'
+import ErrorState from '../components/ErrorState'
 
 function AttackAnalyticsPage() {
     const [analytics, setAnalytics] = useState(null)
@@ -42,11 +44,22 @@ function AttackAnalyticsPage() {
             .sort((a, b) => b.count - a.count)
         : []
     if (loading) {
-        return <p className="text-slate-400">Loading analytics...</p>
+        return (
+            <LoadingState
+                message="Loading analytics..."
+                colorClass="text-cyan-400"
+                variant="simple"
+            />
+        )
     }
 
     if (error) {
-        return <p className="text-rose-400">Error: {error}</p>
+        return (
+            <ErrorState
+                message={error}
+                variant="simple"
+            />
+        )
     }
     return (
         <div className="space-y-6">

@@ -2,6 +2,8 @@
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pathlib import Path
+from pydantic import BaseModel
+from backend.prediction import predict_traffic, features
 import json
 
 app = FastAPI(
@@ -23,7 +25,8 @@ app.add_middleware(
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 ANALYTICS_FILE = PROJECT_ROOT / "outputs" / "analytics.json"
 MODEL_PERFORMANCE_FILE = PROJECT_ROOT / "outputs" / "model_performance.json"
-
+class TrafficPredictionRequest(BaseModel):
+    features: dict[str, float]
 
 @app.get("/")
 def home():
@@ -70,4 +73,46 @@ def get_model_performance():
         raise HTTPException(
             status_code=500,
             detail="Model performance JSON file is invalid."
+        )
+    
+@app.post("/api/predict")
+def predict_network_traffic(request: TrafficPredictionRequest):
+
+    try:
+        # Check for missing features
+        missing_features = [
+            feature for feature in features
+            if feature not in request.features
+        ]
+
+        if missing_features:
+            raise HTTPException(
+                status_code=400,
+                detail={
+                    "message": "Missing required features",
+                    "missing_features": missing_features
+                }
+            )
+
+        # Generate prediction
+        result = predict_traffic(request.features)
+
+        return {
+            "success": True,
+            "result": result
+        }
+
+    except HTTPException:
+        raise
+
+    except ValueError as error:
+        raise HTTPException(
+            status_code=400,
+            detail=str(error)
+        )
+
+    except Exception as error:
+        raise HTTPException(
+            status_code=500,
+            detail=f"Prediction failed: {str(error)}"
         )

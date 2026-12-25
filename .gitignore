@@ -45,3 +45,6 @@ desktop.ini
 
 # Downloaded datasets
 data/
+
+# Temporary prediction test payload
+test_prediction.json

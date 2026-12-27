@@ -7,8 +7,6 @@ export default function DashboardLayout({
   setActivePage,
   sidebarOpen,
   setSidebarOpen,
-  searchTerm,
-  setSearchTerm,
   children,
 }) {
   return (
@@ -25,8 +23,6 @@ export default function DashboardLayout({
         <Header
           activePage={activePage}
           setSidebarOpen={setSidebarOpen}
-          searchTerm={searchTerm}
-          setSearchTerm={setSearchTerm}
         />
 
         <main className="p-4 sm:p-7 lg:p-9">

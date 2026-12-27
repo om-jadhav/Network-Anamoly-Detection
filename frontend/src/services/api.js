@@ -37,3 +37,8 @@ export async function predictTraffic(features) {
 
   return data.result
 }
+
+export async function checkApi() {
+  const response = await fetch(`${API_BASE}/`, { signal: AbortSignal.timeout(4000) })
+  return response.ok
+}

@@ -1,9 +1,17 @@
+import { useEffect, useState } from 'react'
 
 import {
   Shield,
   X,
   Zap,
 } from 'lucide-react'
+import { checkApi } from '../services/api'
+
+const API_STATUS = {
+  checking: { label: 'Checking', text: 'text-slate-400', dot: 'bg-slate-400' },
+  online: { label: 'Connected', text: 'text-emerald-300', dot: 'bg-emerald-400' },
+  offline: { label: 'Not connected', text: 'text-amber-300', dot: 'bg-amber-400' },
+}
 
 export default function Sidebar({
   navigation,
@@ -12,6 +20,21 @@ export default function Sidebar({
   sidebarOpen,
   setSidebarOpen,
 }) {
+  const [apiStatus, setApiStatus] = useState('checking')
+  const status = API_STATUS[apiStatus]
+
+  // Check on load, then every 10 seconds
+  useEffect(() => {
+    const check = () =>
+      checkApi()
+        .then((ok) => setApiStatus(ok ? 'online' : 'offline'))
+        .catch(() => setApiStatus('offline'))
+
+    check()
+    const timer = setInterval(check, 10000)
+    return () => clearInterval(timer)
+  }, [])
+
   return (
     <>
       {/* Mobile overlay */}
@@ -106,9 +129,9 @@ export default function Sidebar({
                 API connection
               </span>
 
-              <span className="flex items-center gap-1.5 text-[10px] text-amber-300">
-                <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
-                Not connected
+              <span className={`flex items-center gap-1.5 text-[10px] ${status.text}`}>
+                <span className={`h-1.5 w-1.5 rounded-full ${status.dot}`} />
+                {status.label}
               </span>
             </div>
           </div>

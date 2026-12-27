@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import { ShieldAlert, ShieldCheck, Upload, RefreshCw } from 'lucide-react'
 import { predictTraffic } from '../services/api'
-import { FEATURE_GROUPS, FEATURES, isValidValue, parseCsv } from '../utils/trafficFeatures'
+import { FEATURE_GROUPS, FEATURES, isValidValue, parseCsv } from "../utils/trafficFeatures";
 
 const EMPTY = Object.fromEntries(FEATURES.map((name) => [name, '']))
 const MAX_BYTES = 5 * 1024 * 1024

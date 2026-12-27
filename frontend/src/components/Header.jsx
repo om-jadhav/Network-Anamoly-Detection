@@ -1,3 +1,4 @@
+import PropTypes from 'prop-types'
 import { LayoutDashboard, Menu } from 'lucide-react'
 
 export default function Header({ activePage, setSidebarOpen }) {
@@ -28,4 +29,9 @@ export default function Header({ activePage, setSidebarOpen }) {
       </span>
     </header>
   )
+}
+
+Header.propTypes = {
+  activePage: PropTypes.string.isRequired,
+  setSidebarOpen: PropTypes.func.isRequired,
 }

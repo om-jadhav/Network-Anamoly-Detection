@@ -1,3 +1,4 @@
+import PropTypes from 'prop-types'
 
 export default function SectionHeading({ title, description, className = 'mb-4' }) {
   return (
@@ -13,4 +14,10 @@ export default function SectionHeading({ title, description, className = 'mb-4' 
       )}
     </div>
   )
+}
+
+SectionHeading.propTypes = {
+  title: PropTypes.string.isRequired,
+  description: PropTypes.string,
+  className: PropTypes.string,
 }

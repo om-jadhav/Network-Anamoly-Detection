@@ -1,3 +1,4 @@
+import PropTypes from 'prop-types'
 
 export default function AttackDetailsTable({
   attacks,
@@ -65,4 +66,15 @@ export default function AttackDetailsTable({
       </table>
     </div>
   )
+}
+
+AttackDetailsTable.propTypes = {
+  attacks: PropTypes.arrayOf(
+    PropTypes.shape({
+      name: PropTypes.string.isRequired,
+      count: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
+      percentage: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
+    })
+  ).isRequired,
+  variant: PropTypes.oneOf(['overview', 'analytics']),
 }

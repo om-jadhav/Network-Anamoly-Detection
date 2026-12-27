@@ -1,3 +1,4 @@
+import PropTypes from 'prop-types'
 
 export default function MetricCard({
   title,
@@ -31,4 +32,14 @@ export default function MetricCard({
       )}
     </div>
   )
+}
+
+MetricCard.propTypes = {
+  title: PropTypes.string.isRequired,
+  value: PropTypes.node.isRequired,
+  subtitle: PropTypes.node,
+  icon: PropTypes.elementType,
+  accent: PropTypes.string,
+  valueClassName: PropTypes.string,
+  className: PropTypes.string,
 }

@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import { ShieldAlert, ShieldCheck, Upload, RefreshCw } from 'lucide-react'
 import { predictTraffic } from '../services/api'
-import { FEATURE_GROUPS, FEATURES, isValidValue, parseCsv } from "../utils/trafficFeatures";
+import { FEATURE_GROUPS, FEATURES, isValidValue, parseCsv } from '../utils/trafficFeatures'
 
 const EMPTY = Object.fromEntries(FEATURES.map((name) => [name, '']))
 const MAX_BYTES = 5 * 1024 * 1024
@@ -120,7 +120,7 @@ export default function TrafficPredictionPage() {
               </label>
             )}
 
-            <button onClick={handleClear} className="ml-auto text-sm text-slate-400 hover:text-white">
+            <button onClick={handleClear} className="ml-auto cursor-pointer rounded-lg px-3 py-2 text-sm text-slate-400 transition hover:bg-white/[0.06] hover:text-white">
               Clear
             </button>
           </div>
@@ -168,7 +168,7 @@ export default function TrafficPredictionPage() {
           <button
             onClick={handlePredict}
             disabled={invalid.length > 0 || loading}
-            className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-400 px-4 py-3 text-sm font-semibold text-[#07120f] disabled:cursor-not-allowed disabled:opacity-40"
+            className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-400 px-4 py-3 text-sm font-semibold text-[#07120f] transition enabled:cursor-pointer enabled:hover:bg-emerald-300 enabled:hover:shadow-lg enabled:hover:shadow-emerald-400/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:cursor-not-allowed disabled:opacity-40"
           >
             {loading && <RefreshCw size={16} className="animate-spin" />}
             {loading ? 'Predicting...' : 'Predict traffic'}

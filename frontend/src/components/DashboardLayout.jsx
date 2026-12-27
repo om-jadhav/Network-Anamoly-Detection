@@ -1,3 +1,4 @@
+import PropTypes from 'prop-types'
 import Sidebar from './Sidebar'
 import Header from './Header'
 
@@ -31,4 +32,18 @@ export default function DashboardLayout({
       </div>
     </div>
   )
+}
+
+DashboardLayout.propTypes = {
+  navigation: PropTypes.arrayOf(
+    PropTypes.shape({
+      name: PropTypes.string.isRequired,
+      icon: PropTypes.elementType.isRequired,
+    })
+  ).isRequired,
+  activePage: PropTypes.string.isRequired,
+  setActivePage: PropTypes.func.isRequired,
+  sidebarOpen: PropTypes.bool.isRequired,
+  setSidebarOpen: PropTypes.func.isRequired,
+  children: PropTypes.node.isRequired,
 }

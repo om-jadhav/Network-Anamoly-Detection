@@ -1,170 +1,109 @@
-# AI-Based Network Anomaly Detection
+# AI-Based Network Anomaly Detection (NEXUSSEC)
 
-An AI/ML-based cybersecurity project that aims to analyze network traffic and identify potentially malicious activity using machine learning techniques.
+Binary classification of network flows (benign or attack) on the CIC-IDS2017 dataset, served by a FastAPI backend with a React dashboard.
 
-The project uses the **CIC-IDS2017 dataset** to explore network traffic patterns, distinguish benign traffic from attacks, and develop a machine learning-based anomaly detection system.
+## Features
 
-## 🎯 Project Objectives
+- Data cleaning, validation and train/test splitting scripts
+- A `HistGradientBoostingClassifier` using 78 flow features, with a 0.20 attack threshold
+- Dashboard pages for overview, attack analytics, model performance and traffic prediction
 
-- Analyze real-world network traffic data.
-- Understand the characteristics of benign and malicious traffic.
-- Perform data cleaning and preprocessing.
-- Develop machine learning models for detecting suspicious network activity.
-- Evaluate model performance using appropriate classification metrics.
-- Explore how anomaly detection can support network security monitoring.
+## Results
 
-## 🛠️ Tech Stack
+Held-out test set of 562,428 flows:
 
-- **Language:** Python
-- **Data Analysis:** Pandas, NumPy
-- **Data Visualization:** Matplotlib, Seaborn
-- **Machine Learning:** Scikit-learn
-- **Cybersecurity Tools:** Wireshark (for network traffic analysis and learning)
-- **Development Environment:** Visual Studio Code
-
-## 📊 Dataset
-
-This project uses the **CIC-IDS2017 dataset**, published by the Canadian Institute for Cybersecurity.
-
-The dataset contains labeled network traffic flows, including benign activity and various types of attacks.
-
-**Dataset source:** [CIC-IDS2017 — Canadian Institute for Cybersecurity](https://www.unb.ca/cic/datasets/ids-2017.html)
-
-For the initial analysis, the project uses:
-
-`Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv`
-
-This file contains benign traffic and DDoS attack records.
-
-### Initial Dataset Analysis
-
-| Metric | Result |
+| Metric | Value |
 |---|---:|
-| Total records | 225,745 |
-| Total columns, including label | 79 |
-| Benign traffic | 97,718 (43.29%) |
-| DDoS traffic | 128,027 (56.71%) |
-| Missing values in `Flow Bytes/s` | 4 |
-| Infinite values in `Flow Bytes/s` | 30 |
-| Infinite values in `Flow Packets/s` | 34 |
-| Duplicate rows found within individual chunks | 1,870 |
+| Accuracy | 99.79% |
+| Attack precision | 99.01% |
+| Attack recall | 99.92% |
+| Attack F1-score | 99.46% |
+| False-positive rate | 0.24% |
 
-*These results are from the initial inspection of the selected CSV file. Duplicate counts were checked within individual chunks, so duplicates spanning different chunks may not be included.*
+**Limitation:** train and test rows come from the same pool of captures (identical feature rows are kept on one side). These scores do not show how the model performs on a new capture day or a different network.
 
-## 📁 Project Structure
+## Project structure
 
 ```text
-Network-Anomaly-Detection/
-│
-├── data/
-│   └── MachineLearningCSV/
-│       └── (Dataset CSV files — downloaded separately)
-│
-├── src/
-│   ├── inspect_data.py
-│   └── analyze_data.py
-│
-├── .gitignore
-├── README.md
-└── requirements.txt
+backend/    FastAPI app and prediction logic
+frontend/   React + Vite dashboard
+src/        Data preparation, training and evaluation scripts
+data/       Dataset files (not in Git)
+models/     Saved models (.joblib files are not in Git)
+outputs/    Reports and JSON used by the dashboard (not in Git)
 ```
 
-The `data/` directory is excluded from Git because the dataset files are large. Download the dataset separately and place the required CSV files in the directory shown above.
+## Setup
 
-## ⚙️ Setup and Installation
-
-### 1. Clone the repository
+You need Python and Node.js 18 or newer. Run these from the folder where you want the project.
 
 ```bash
 git clone https://github.com/om-jadhav/Network-Anamoly-Detection.git
-cd Network Anamaloy Detection
-```
-
-Replace the placeholder URL with your actual GitHub repository URL.
-
-### 2. Create a virtual environment
-
-```bash
+cd Network-Anamoly-Detection
 python -m venv .venv
-```
-
-Activate it on Windows:
-
-```bash
-.venv\Scripts\activate
-```
-
-### 3. Install dependencies
-
-```bash
+.venv\Scripts\activate          # Windows
+source .venv/bin/activate       # Linux or macOS
 pip install -r requirements.txt
 ```
 
-### 4. Download the dataset
+## Dataset and model
 
-Download CIC-IDS2017 from the official dataset page:
+The models and reports are not in the repository, so build them after cloning.
 
-https://www.unb.ca/cic/datasets/ids-2017.html
-
-Extract the `MachineLearningCSV.zip` archive into:
-
-```text
-data/MachineLearningCSV/
-```
-
-### 5. Run the analysis
-
-From the project's `src` directory, run:
+1. Download `MachineLearningCSV.zip` from the [CIC-IDS2017 page](https://www.unb.ca/cic/datasets/ids-2017.html).
+2. Extract the CSV files into `data/MachineLearningCSV/`.
+3. From the project root, run these in order:
 
 ```bash
-python inspect_data.py
+python src/combine_datasets.py
+python src/validate_combined_dataset.py
+python src/prepare_binary_dataset.py
+python src/split_dataset.py
+python src/train_tuned_model.py
+python src/compare_models.py
+python src/evaluate_tree_model.py
+python src/evaluate_by_attack_type.py
+python src/generate_model_performance.py
+python src/generate_analytics.py
 ```
 
-To analyze the dataset's label distribution, missing values, infinite values, and duplicate rows:
+## Run the app
+
+Backend, from the project root (not from `backend/`):
 
 ```bash
-python analyze_data.py
+uvicorn backend.main:app --reload
 ```
 
-## 🚧 Current Progress
+Frontend, in a second terminal:
 
-- [x] Project setup and Python virtual environment
-- [x] Dataset download and extraction
-- [x] Initial dataset inspection
-- [x] Label distribution analysis
-- [x] Identification of missing and infinite values
-- [x] Data preprocessing and cleaning
-- [x] Exploratory data visualization
-- [x] Machine learning model development
-- [ ] Model evaluation and performance comparison
-- [ ] Anomaly detection results and reporting
+```bash
+cd frontend
+copy .env.example .env          # Windows
+cp .env.example .env            # Linux or macOS
+npm install
+npm run dev
+```
 
-## 🧠 Planned Machine Learning Approach
+Open http://localhost:5173.
 
-The next development stages will focus on:
+## API
 
-1. **Data preprocessing:** Handle missing values, infinite values, duplicates, and unsuitable features.
-2. **Exploratory data analysis:** Understand traffic distributions and relationships between network features.
-3. **Model development:** Explore Isolation Forest for unsupervised anomaly detection and Random Forest for supervised classification.
-4. **Model evaluation:** Assess precision, recall, F1-score, confusion matrix, and other relevant metrics.
-5. **Security analysis:** Examine the model's ability to identify suspicious traffic while minimizing false positives.
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/` | Status check |
+| GET | `/api/analytics` | Dataset analytics |
+| GET | `/api/model-performance` | Evaluation results |
+| POST | `/api/predict` | Classify one flow: `{"features": {...}}` with all 78 features |
 
-The final approach will be selected based on the dataset, experiments, and evaluation results.
+## Trying a prediction
 
-## 🔐 Cybersecurity Relevance
+`python src/make_demo_rows.py` saves a few benign and attack rows from the test set to `data/processed/demo_rows.csv`. Load that file on the Traffic Prediction page.
 
-Network anomaly detection can help identify unusual traffic patterns that may indicate denial-of-service attacks, scanning activity, or other suspicious behavior.
+## Note
 
-This project is intended for educational purposes and machine learning experimentation. Model predictions are not a substitute for a complete security monitoring system.
+This is an educational project, not a replacement for a security monitoring system.
 
-## 👨‍💻 Author
+## Author
 
-**Om Jadhav**
-
-Computer Engineering | Development & Cybersecurity
-
-GitHub: [Om-jadhav](https://github.com/Om-jadhav)
-
----
-
-*This project is under active development. More preprocessing, machine learning, and evaluation features will be added as development progresses.*
+Om Jadhav ([GitHub](https://github.com/om-jadhav))

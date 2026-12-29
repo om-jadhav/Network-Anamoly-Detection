@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import { ShieldAlert, ShieldCheck, Upload, RefreshCw } from 'lucide-react'
+import BatchPrediction from '../components/BatchPrediction'
 import { predictTraffic } from '../services/api'
 import { FEATURE_GROUPS, FEATURES, isValidValue, parseCsv } from '../utils/trafficFeatures'
 
@@ -16,6 +17,7 @@ export default function TrafficPredictionPage() {
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
   const requestId = useRef(0)
+  const [fileId, setFileId] = useState(0)
 
   const invalid = FEATURES.filter((name) => !isValidValue(values[name]))
   const filled = FEATURES.length - invalid.length
@@ -46,6 +48,7 @@ export default function TrafficPredictionPage() {
       if (file.size > MAX_BYTES) text = text.slice(0, text.lastIndexOf('\n'))
       const parsed = parseCsv(text)
       setRows(parsed)
+      setFileId((id) => id + 1)
       applyRow(parsed, 0)
     } catch (err) {
       setError(err.message)
@@ -124,6 +127,10 @@ export default function TrafficPredictionPage() {
               Clear
             </button>
           </div>
+
+          {rows.length > 1 && (
+            <BatchPrediction key={fileId} rows={rows} onSelect={(i) => applyRow(rows, i)} />
+          )}
 
           {FEATURE_GROUPS.map((group, index) => {
             const bad = group.features.filter((name) => !isValidValue(values[name])).length
